@@ -4330,10 +4330,11 @@ body.leader-modal-open{overflow:hidden}
 }
 
 .many-more{
-  color: #ccc;
+  color: #780109;
   font-size: 16px;
   text-align:right;
   font-weight: 600;
+  padding-top: 8px;
   font-family:var(--font);
 }
 
