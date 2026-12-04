@@ -3069,6 +3069,35 @@
   .campus-showcase-description{font-size:13px;line-height:1.5}
   .campus-showcase-btn{min-width:190px;min-height:46px;margin-top:32px;padding:10px 22px;font-size:14px}
   .campus-showcase-bg{background-position:center} */
+
+  /* footer */
+  .nims-footer-main {
+        min-height: 190px;
+        padding: 28px 15px 30px;
+    }
+
+    .nims-footer-logo {
+        width: 150px;
+        margin-bottom: 24px;
+    }
+
+    .nims-footer-address {
+        gap: 7px;
+        align-items: flex-start;
+    }
+
+    .nims-footer-address p {
+        font-size: 11px;
+    }
+
+    .nims-footer-bottom {
+        min-height: 60px;
+        padding: 20px 10px;
+    }
+
+    .nims-footer-bottom small {
+        font-size: 11px;
+    }
 }
 
 

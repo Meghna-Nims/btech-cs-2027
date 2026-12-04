@@ -3639,50 +3639,79 @@ body.leader-modal-open{overflow:hidden}
 
 /* footer start */
 .nims-footer {
-  width: 100%;
-  background: #080808;
-  color: #fff;
-  font-family: var(--font, Arial, sans-serif);
-  text-align: center;
+    width: 100%;
+    background: #080808;
+    color: #fff;
+    font-family: var(--font, Arial, sans-serif);
+    text-align: center;
 }
 
-.nims-footer-heading {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid #1b1b1b;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.nims-footer-main {
+    min-height: 208px;
+    padding: 30px 15px 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border-bottom: 1px solid #292929;
+    box-sizing: border-box;
 }
 
-.nims-footer-content {
-  padding: 17px 15px 9px;
+.nims-footer-logo {
+    display: block;
+    width: 260px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 26px;
 }
 
-.nims-footer-content h4 {
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 1.3;
-  font-weight: 700;
-  color: #f5f5f5;
+.nims-footer-address {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
-.nims-footer-content p {
-  margin: 0 0 21px;
-  color: #929292;
-  font-size: 12px;
-  line-height: 1.6;
-  font-weight: 400;
+.nims-footer-address svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    fill: #929292;
+    stroke: #929292;
+    stroke-width: 1.5;
 }
 
-.nims-footer-content small {
-  display: block;
-  color: #777;
-  font-size: 10px;
-  line-height: 1.5;
+.nims-footer-address svg circle {
+    fill: #080808;
 }
+
+.nims-footer-address p {
+    margin: 0;
+    color: #929292;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.nims-footer-bottom {
+    min-height: 68px;
+    padding: 28px 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.nims-footer-bottom small {
+    display: block;
+    color: #929292;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+
 
 
 /* footer end */
