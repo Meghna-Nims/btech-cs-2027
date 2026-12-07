@@ -472,15 +472,17 @@
   if(!orbit||!marquee||!modal||!playerBox)return;
 
   const topStories=[
-    {title:"USP",id:"y3y4T-xdFBA"},
+    {title:"Walkthrough Marik Labs",id:"T2zYEz2om-Q"},
+    
     {title:"Brand Film ",id:"EjJlNHOXIXk"},
     {title:"World Health Summit Regional Meeting 2025 ",id:"BNAbDpv-BIU"},
-    {title:"Walkthrough Marik Labs",id:"T2zYEz2om-Q"},
+    
     {title:"Petr Fiala's Visit to NIMS University ",id:"WYsxFymT-2s"},
     {title:"NIMS University FPV Campus Tour ",id:"vjZlcB_w2-Q"}
   ];
 
   const bottomStories=[
+    {title:"USP",id:"y3y4T-xdFBA"},
     {title:"AI ML Advertisement",id:"xgq50_i9k7c"},
     {title:"Student Story 1",id:"gd4OBNkfU3o"},
     {title:"Student Story 2",id:"cqEIpuYNv7c"},
