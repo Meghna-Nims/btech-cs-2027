@@ -1998,51 +1998,54 @@
 }
 
 @media (max-width: 575px) {
+  :root {
+    --header-height: 76px;
+  }
+
   .site-header {
-    height: 62px;
+    height: var(--header-height);
   }
 
   .header-inner {
-    padding-inline: 9px;
-    gap: 5px;
+    padding-inline: 10px;
+    gap: 6px;
   }
 
   .brand-nims img {
-    width: 65px;
-    height: 30px;
+    width: 80px;
+    height: 38px;
   }
 
   .brand-26 img {
-    width: 40px;
-    height: 29px;
-    margin-inline: 3px;
+    width: 50px;
+    height: 36px;
+    margin-inline: 4px;
   }
 
   .brand-divider {
-    height: 23px;
-    margin-inline: 2px;
+    height: 30px;
+    margin-inline: 3px;
   }
 
   .brand-iqauge img {
-    width: 78px;
-    height: 28px;
+    width: 92px;
+    height: 34px;
   }
 
   .admission-expert {
-    min-width: 99px;
-    min-height: 32px;
-    padding: 4px 5px;
-    border-radius: 7px;
+    min-width: 112px;
+    min-height: 40px;
+    padding: 5px 7px;
+    border-radius: 8px;
   }
 
   .admission-expert span {
-    font-size: 7px;
+    font-size: 8.5px;
   }
 
   .admission-expert strong {
-    font-size: 8px;
+    font-size: 10.5px;
   }
-
   /* hero */
 
   .btech-cs-hero {

@@ -1,6 +1,6 @@
 
 :root {
-  --header-height: 56px;
+  --header-height: 76px;
   --font: "Plus Jakarta Sans", sans-serif;
   --heading-font: "Anton", sans-serif;
 }
@@ -67,23 +67,22 @@ display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,
   }
 }
 /* header */
-
 .site-header {
   position: relative;
   top: 0;
   z-index: 1000;
   height: var(--header-height);
   background: #fff;
-  box-shadow: 0 1px 5px #0000000d;
+  box-shadow: 0 2px 8px #0000001a;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   height: 100%;
-  padding: 4px clamp(16px, 3.6vw, 44px);
+  padding: 8px clamp(16px, 3.6vw, 56px);
 }
 
 .header-brands {
@@ -105,21 +104,28 @@ display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,
   object-fit: contain;
 }
 
+.brand-nims img {
+  width: 120px;
+  height: 60px;
+}
 
 .brand-26 img {
-  margin: 0 20px;
+  width: 80px;
+  height: 60px;
+  margin: 0 28px;
 }
+
 .brand-divider {
   width: 1px;
-  height: 34px;
+  height: 50px;
   flex: 0 0 1px;
   background: #d0d0d0;
-  margin: 0 clamp(6px, 1vw, 14px);
+  margin: 0 clamp(8px, 1.2vw, 18px);
 }
 
 .brand-iqauge img {
-  width: clamp(115px, 17vw, 200px);
-  height: 44px;
+  width: clamp(120px, 20vw, 200px);
+  height: 45px;
 }
 
 .admission-expert {
@@ -128,24 +134,24 @@ display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 140px;
-  min-height: 38px;
+  min-width: 190px;
+  min-height: 56px;
   margin-left: auto;
-  padding: 6px 15px;
-  border-radius: 11px;
+  padding: 8px 22px;
+  border-radius: 14px;
   background: #e90008;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.25;
   text-decoration: none;
 }
 
 .admission-expert span {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .admission-expert strong {
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -153,7 +159,6 @@ display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,
   background: #c90007;
   color: #fff;
 }
-
 .brand:focus-visible,
 .admission-expert:focus-visible {
   outline: 3px solid #175dcc;
