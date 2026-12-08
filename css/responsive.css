@@ -1276,9 +1276,7 @@
     margin-inline: auto;
   }
 
-  .btech-cs-hero .placeholder-inner {
-    min-height: 320px;
-  }
+  
 
 /* recruiters*/
 .recruiter-inner {
@@ -2046,34 +2044,39 @@
   }
 
   /* hero */
+
   .btech-cs-hero {
+    display: block;
     min-height: auto;
     height: auto;
     overflow: hidden;
-    background: #132d66;
+    background: #fff;
   }
 
-  .btech-cs-hero .hero-background {
-    background-position: 62% center;
+  .btech-cs-hero .hero-background,
+  .btech-cs-hero .hero-shade {
+    display: none;
   }
-
-  /* .btech-cs-hero .hero-shade {
-    background:
-      linear-gradient(90deg, rgba(10,32,105,.88), rgba(12,37,105,.66)),
-      linear-gradient(0deg, rgba(6,20,66,.28), transparent);
-  } */
 
   .btech-cs-hero .hero-layout {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
-    min-height: auto;
-    padding: 35px 16px 28px;
+    gap: 0;
+    min-height: 0;
+    padding: 0;
   }
 
   .btech-cs-hero .hero-copy {
-    display: contents;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 35px 16px 28px;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.70) 0%, rgba(0,0,0,.50) 15%, rgba(0,0,0,0) 72%, rgba(0,0,0,0) 100%),
+      linear-gradient(0deg, rgba(0,0,0,.22), transparent 50%),
+      url("../images/hero-btech-cs.avif") 62% center / cover no-repeat,
+      #132d66;
   }
 
   .btech-cs-hero .school-title {
@@ -2104,21 +2107,6 @@
 
   .btech-cs-hero .admission-strip span:last-child {
     font-size: 16px;
-  }
-
-  .btech-cs-hero .form-placeholder {
-    order: 4;
-    width: 100%;
-    min-height: 300px;
-    height: 300px;
-    border-radius: 10px;
-    background: #fff;
-    overflow: hidden;
-  }
-
-  .btech-cs-hero .placeholder-inner {
-    min-height: 300px;
-    height: 100%;
   }
 
   .btech-cs-hero .copy-rule {
@@ -2154,6 +2142,21 @@
   .btech-cs-hero .benefit-item small {
     font-size: 8px;
   }
+
+  .btech-cs-hero .form-placeholder {
+    align-self: stretch;
+    width: auto;
+    min-height: 0;
+    height: auto;
+    margin: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: none;
+    background: #fff;
+    overflow: hidden;
+  }
+
+ 
 
   /* recruiters */
    .recruiter-inner {
@@ -2250,7 +2253,7 @@
 
   
 /* RECOGNITION SECOND SLIDE - MOBILE FIX */
-@media (max-width: 575px) {
+
 
   .recognition-slide:nth-child(2) {
     width: 100%;
@@ -2384,7 +2387,7 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
-}
+
 
 
   /* SINGLE ROW */
