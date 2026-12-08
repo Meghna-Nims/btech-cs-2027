@@ -511,11 +511,11 @@
     background-position: 58% center;
   }
 
-  .btech-cs-hero .hero-shade {
+  /* .btech-cs-hero .hero-shade {
     background:
       linear-gradient(90deg, rgba(10,32,105,.82), rgba(12,37,105,.48) 75%, rgba(14,42,110,.25)),
       linear-gradient(0deg, rgba(6,20,66,.3), transparent);
-  }
+  } */
 
   .btech-cs-hero .hero-layout {
     grid-template-columns: minmax(0, 1fr) 350px;
@@ -2057,11 +2057,11 @@
     background-position: 62% center;
   }
 
-  .btech-cs-hero .hero-shade {
+  /* .btech-cs-hero .hero-shade {
     background:
       linear-gradient(90deg, rgba(10,32,105,.88), rgba(12,37,105,.66)),
       linear-gradient(0deg, rgba(6,20,66,.28), transparent);
-  }
+  } */
 
   .btech-cs-hero .hero-layout {
     display: flex;
