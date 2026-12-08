@@ -184,8 +184,8 @@ display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,
   inset: 0;
   z-index: -2;
  background:
-  linear-gradient(90deg, rgba(0, 0, 0, .70) 0%, rgba(0, 0, 0, .50) 36%, rgba(0, 0, 0, .14) 72%, rgba(0, 0, 0, .08) 100%),
-  linear-gradient(0deg, rgba(0, 0, 0, .22), transparent 50%);
+  linear-gradient(90deg, rgba(0, 0, 0, .70) 0%, rgba(0, 0, 0, .50) 15%, rgb(0 0 0 / 0%) 72%, rgb(0 0 0 / 0%) 100%),
+  linear-gradient(0deg, rgba(0, 0, 0, .22), transparent 50%)
 }
 
 .btech-cs-hero .hero-layout {
