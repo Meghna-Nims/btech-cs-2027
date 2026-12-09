@@ -1999,7 +1999,7 @@
 
 @media (max-width: 575px) {
   :root {
-    --header-height: 76px;
+    --header-height: 70px;
   }
 
   .site-header {
