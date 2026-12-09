@@ -2012,8 +2012,8 @@
   }
 
   .brand-nims img {
-    width: 80px;
-    height: 38px;
+    width: 90px;
+    height: 42px;
   }
 
   .brand-26 img {
@@ -2028,7 +2028,7 @@
   }
 
   .brand-iqauge img {
-    width: 92px;
+    width: 75px;
     height: 34px;
   }
 
@@ -2523,7 +2523,7 @@
   
   /* success stories */
   .success-stories {
-    padding: 35px 18px 45px;
+    padding: 15px;
   }
 
   .success-card {
