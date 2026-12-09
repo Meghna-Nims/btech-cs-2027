@@ -222,13 +222,11 @@
   const count = lightbox?.querySelector("#facilityPopupCount");
   const closeBtn = lightbox?.querySelector(".facility-lightbox-close");
 
-  // Popup navigation buttons
   const modalPrev = lightbox?.querySelector(".facility-modal-prev");
   const modalNext = lightbox?.querySelector(".facility-modal-next");
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileMQ = window.matchMedia("(max-width: 575px)");
 
   if (!stage || cards.length < 2) return;
 
@@ -236,12 +234,16 @@
   let activeCard = null;
   let hovered = false;
   let timer = null;
+  let resumeTimer = null;
   let previousOverflow = "";
   let modalIndex = 0;
 
-  // ORIGINAL CAROUSEL UPDATE
-
   const update = () => {
+    if (mobileMQ.matches) {
+      cards.forEach(card => card.classList.remove("is-hidden", "is-active"));
+      return;
+    }
+
     cards.forEach((card, i) => {
       const slot = (i - index + cards.length) % cards.length;
 
@@ -250,7 +252,18 @@
     });
   };
 
-  // ORIGINAL AUTOPLAY
+  const mobileMove = direction => {
+    const step = cards[0].offsetWidth + 8;
+    const max = stage.scrollWidth - stage.clientWidth;
+
+    if (direction > 0 && stage.scrollLeft >= max - 5) {
+      stage.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (direction < 0 && stage.scrollLeft <= 5) {
+      stage.scrollTo({ left: max, behavior: "smooth" });
+    } else {
+      stage.scrollBy({ left: direction * step, behavior: "smooth" });
+    }
+  };
 
   const pause = () => {
     clearInterval(timer);
@@ -267,24 +280,32 @@
       lightbox?.classList.contains("active")
     ) return;
 
+    if (mobileMQ.matches) {
+      timer = setInterval(() => mobileMove(1), 2500);
+      return;
+    }
+
     timer = setInterval(() => {
       index = (index + 1) % cards.length;
       update();
     }, 1800);
   };
 
-  // ORIGINAL MANUAL NAVIGATION
-
   const move = direction => {
+    if (mobileMQ.matches) {
+      mobileMove(direction);
+      start();
+      return;
+    }
+
     index = (index + direction + cards.length) % cards.length;
 
     update();
     start();
   };
 
-  // ORIGINAL HOVER ACTIVATION
-
   const activate = card => {
+    if (mobileMQ.matches) return;
     if (card.classList.contains("is-hidden")) return;
 
     activeCard?.classList.remove("is-active");
@@ -309,8 +330,6 @@
     start();
   };
 
-  // UPDATE POPUP CONTENT
-
   const updateModal = card => {
     if (!card || !image) return;
 
@@ -329,13 +348,11 @@
     }
 
     if (category) {
-      category.textContent =
-        card.dataset.category || "CAMPUS FACILITY";
+      category.textContent = card.dataset.category || "CAMPUS FACILITY";
     }
 
     if (description) {
-      description.textContent =
-        card.dataset.description || "";
+      description.textContent = card.dataset.description || "";
     }
 
     if (count) {
@@ -343,8 +360,6 @@
         `${String(modalIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
     }
   };
-
-  // OPEN POPUP
 
   const open = card => {
     if (!lightbox || !card) return;
@@ -364,16 +379,11 @@
     closeBtn?.focus();
   };
 
-  // NEW: POPUP PREVIOUS / NEXT NAVIGATION
-
   const modalMove = direction => {
-    modalIndex =
-      (modalIndex + direction + cards.length) % cards.length;
+    modalIndex = (modalIndex + direction + cards.length) % cards.length;
 
     updateModal(cards[modalIndex]);
   };
-
-  // CLOSE POPUP
 
   const close = () => {
     if (!lightbox?.classList.contains("active")) return;
@@ -386,12 +396,8 @@
     start();
   };
 
-  // ORIGINAL BOTTOM NAVIGATION
-
   prevBtn?.addEventListener("click", () => move(-1));
   nextBtn?.addEventListener("click", () => move(1));
-
-  // CARD HOVER
 
   cards.forEach(card => {
     card.addEventListener("mouseenter", () => activate(card));
@@ -399,7 +405,18 @@
 
   stage.addEventListener("mouseleave", deactivate);
 
-  // CARD CLICK
+  stage.addEventListener("touchstart", () => {
+    clearTimeout(resumeTimer);
+    pause();
+  }, { passive: true });
+
+  const resumeAfterTouch = () => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(start, 3000);
+  };
+
+  stage.addEventListener("touchend", resumeAfterTouch, { passive: true });
+  stage.addEventListener("touchcancel", resumeAfterTouch, { passive: true });
 
   stage.addEventListener("click", event => {
     const card = event.target.closest(".facility-card");
@@ -413,17 +430,8 @@
     }
   });
 
-  // NEW: POPUP NAVIGATION BUTTON EVENTS
-
-  modalPrev?.addEventListener("click", () => {
-    modalMove(-1);
-  });
-
-  modalNext?.addEventListener("click", () => {
-    modalMove(1);
-  });
-
-  // CLOSE BUTTON
+  modalPrev?.addEventListener("click", () => modalMove(-1));
+  modalNext?.addEventListener("click", () => modalMove(1));
 
   closeBtn?.addEventListener("click", close);
 
@@ -431,35 +439,27 @@
     if (event.target === lightbox) close();
   });
 
-  // KEYBOARD ESCAPE + POPUP NAVIGATION
-
   document.addEventListener("keydown", event => {
     if (!lightbox?.classList.contains("active")) return;
 
     if (event.key === "Escape") close();
-
-    if (event.key === "ArrowLeft") {
-      modalMove(-1);
-    }
-
-    if (event.key === "ArrowRight") {
-      modalMove(1);
-    }
+    if (event.key === "ArrowLeft") modalMove(-1);
+    if (event.key === "ArrowRight") modalMove(1);
   });
-
-  // PAGE VISIBILITY
 
   document.addEventListener("visibilitychange", start);
 
   reducedMotion.addEventListener("change", start);
 
-  // INITIALIZE
+  mobileMQ.addEventListener("change", () => {
+    stage.scrollLeft = 0;
+    update();
+    start();
+  });
 
   update();
   start();
-
 })();
-
 
 // videos section
 

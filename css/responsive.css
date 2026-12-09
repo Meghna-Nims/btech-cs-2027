@@ -2554,71 +2554,112 @@
 
   /* facilities */
   .facilities-section {
-    padding: 25px 0 35px;
-  }
-
-  .facilities-heading {
-    padding: 0 15px;
-    margin-bottom: 15px;
+    padding: 30px 0 50px;
   }
 
   .facilities-heading h3 {
-    font-size: clamp(27px, 7.5vw, 34px);
-    line-height: 1.2;
-    letter-spacing: .4px;
-  }
-
-  .facilities-heading h3 .btech-gradient {
-    margin-left: 2px;
+    font-size: 32px;
+    letter-spacing: 0;
   }
 
   .facilities-heading p {
-    margin: 9px 0 18px;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 14px;
+    margin-bottom: 28px;
   }
 
+  .facilities-heading .desktop-break {
+    display: none;
+  }
+
+  /* Stage = native horizontal swipe slider */
   .facilities-stage {
-    height: 320px;
+    display: flex;
+    gap: 8px;
+    height: auto;
+    perspective: none;
+    isolation: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 calc(5vw + 4px);        /* 5% peek on both sides */
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 calc(5vw + 4px);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;         /* finger swipe allowed */
+    scrollbar-width: none;
   }
 
-  .facility-card {
-    width: 48vw;
-    border-radius: 12px;
+  .facilities-stage::-webkit-scrollbar {
+    display: none;
   }
 
-  .facility-card[data-slot="0"],
-  .facility-card[data-slot="1"],
-  .facility-card[data-slot="5"],
-  .facility-card[data-slot="6"] {
-    left: -60%;
-    z-index: 0;
-    opacity: 0;
-    pointer-events: none;
+  /* Every card: flat, one at a time, 90% width */
+  .facilities-stage .facility-card,
+  .facilities-stage .facility-card:hover,
+  .facilities-stage .facility-card.is-active,
+  .facilities-stage .facility-card.is-hidden {
+    position: relative;
+    top: auto;
+    left: auto !important;
+    flex: 0 0 calc(90vw - 8px);
+    width: calc(90vw - 8px);
+    height: 420px;
+    transform: none !important;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transition: none;
+    will-change: auto;
+    z-index: 1 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 
-  .facility-card[data-slot="2"] {
-    --x: 1%;
-    --h: 230px;
-    --angle: 15deg;
-    z-index: 2;
+  .facilities-stage.is-hovering .facility-card:not(.is-active) {
+    pointer-events: auto;
+  }
+
+  .facility-card figcaption,
+  .facility-card.is-active figcaption {
+    font-size: 20px;
+    padding: 35px 15px 18px;
+  }
+
+  /* "Click to know more" always visible on mobile */
+  .facility-card figcaption::after {
     opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 
-  .facility-card[data-slot="3"] {
-    --x: 50%;
-    --h: 280px;
-    --angle: 0deg;
-    z-index: 4;
-    opacity: 1;
+  /* Popup: image on top, text below */
+  .facility-popup {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
   }
 
-  .facility-card[data-slot="4"] {
-    --x: 99%;
-    --h: 230px;
-    --angle: -15deg;
-    z-index: 2;
-    opacity: 1;
+  .facility-popup-image,
+  .facility-popup-image img {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .facility-popup-content {
+    padding: 28px 22px;
+  }
+
+  .facility-lightbox-close {
+    top: 12px;
+    right: 14px;
+  }
+
+  .facility-modal-nav {
+    top: 110px;
+    width: 38px;
+    height: 38px;
   }
 
   /* videos */
