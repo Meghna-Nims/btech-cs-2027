@@ -221,7 +221,6 @@
   const description = lightbox?.querySelector("#facilityPopupDescription");
   const count = lightbox?.querySelector("#facilityPopupCount");
   const closeBtn = lightbox?.querySelector(".facility-lightbox-close");
-
   const modalPrev = lightbox?.querySelector(".facility-modal-prev");
   const modalNext = lightbox?.querySelector(".facility-modal-next");
 
@@ -230,26 +229,73 @@
 
   if (!stage || cards.length < 2) return;
 
-  let index = 0;
-  let activeCard = null;
-  let hovered = false;
+  const N = cards.length;
+  const SPEED = 0.45;
+  const SLOTS = [
+    { x: -40, h: 420, a: -17, z: 1 },
+    { x: 5, h: 550, a: 40, z: 2 },
+    { x: 28.5, h: 455, a: 20, z: 3 },
+    { x: 50, h: 430, a: 0, z: 4 },
+    { x: 71.5, h: 455, a: -20, z: 3 },
+    { x: 95, h: 550, a: -40, z: 2 },
+    { x: 140, h: 420, a: 17, z: 1 }
+  ];
+
+  let pos = 0;
+  let raf = null;
+  let last = null;
+  let anim = null;
   let timer = null;
   let resumeTimer = null;
   let previousOverflow = "";
   let modalIndex = 0;
 
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+  const clearInline = () => {
+    cards.forEach(card => {
+      card.classList.remove("is-hidden");
+      card.style.removeProperty("--x");
+      card.style.removeProperty("--h");
+      card.style.removeProperty("--angle");
+      card.style.removeProperty("z-index");
+      card.style.removeProperty("transition");
+    });
+  };
+
+  const render = () => {
+    cards.forEach((card, i) => {
+      const p = (((i - pos) % N) + N) % N;
+
+      if (p > 6) {
+        card.classList.add("is-hidden");
+        return;
+      }
+
+      card.classList.remove("is-hidden");
+
+      const lo = Math.floor(p);
+      const hi = Math.min(lo + 1, 6);
+      const t = p - lo;
+      const a = SLOTS[lo];
+      const b = SLOTS[hi];
+
+      card.style.transition = "box-shadow .4s ease";
+      card.style.setProperty("--x", lerp(a.x, b.x, t) + "%");
+      card.style.setProperty("--h", lerp(a.h, b.h, t) + "px");
+      card.style.setProperty("--angle", lerp(a.a, b.a, t) + "deg");
+      card.style.zIndex = Math.round(lerp(a.z, b.z, t));
+    });
+  };
+
   const update = () => {
     if (mobileMQ.matches) {
-      cards.forEach(card => card.classList.remove("is-hidden", "is-active"));
+      clearInline();
       return;
     }
 
-    cards.forEach((card, i) => {
-      const slot = (i - index + cards.length) % cards.length;
-
-      card.dataset.slot = slot;
-      card.classList.toggle("is-hidden", slot > 6);
-    });
+    render();
   };
 
   const mobileMove = direction => {
@@ -265,9 +311,31 @@
     }
   };
 
+  const tick = ts => {
+    if (last === null) last = ts;
+
+    const dt = Math.min((ts - last) / 1000, 0.1);
+    last = ts;
+
+    if (anim) {
+      const t = Math.min(1, (ts - anim.start) / anim.duration);
+      pos = lerp(anim.from, anim.to, ease(t));
+      if (t >= 1) anim = null;
+    } else {
+      pos += SPEED * dt;
+    }
+
+    render();
+    raf = requestAnimationFrame(tick);
+  };
+
   const pause = () => {
     clearInterval(timer);
     timer = null;
+
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    last = null;
   };
 
   const start = () => {
@@ -276,7 +344,6 @@
     if (
       document.hidden ||
       reducedMotion.matches ||
-      hovered ||
       lightbox?.classList.contains("active")
     ) return;
 
@@ -285,10 +352,7 @@
       return;
     }
 
-    timer = setInterval(() => {
-      index = (index + 1) % cards.length;
-      update();
-    }, 1800);
+    raf = requestAnimationFrame(tick);
   };
 
   const move = direction => {
@@ -298,34 +362,21 @@
       return;
     }
 
-    index = (index + direction + cards.length) % cards.length;
-
-    update();
-    start();
-  };
-
-  const activate = card => {
-    if (mobileMQ.matches) return;
-    if (card.classList.contains("is-hidden")) return;
-
-    activeCard?.classList.remove("is-active");
-
-    activeCard = card;
-    hovered = true;
-
-    stage.classList.add("is-hovering");
-    card.classList.add("is-active");
-
     pause();
-  };
 
-  const deactivate = () => {
-    activeCard?.classList.remove("is-active");
+    anim = {
+      from: pos,
+      to: pos + direction,
+      start: performance.now(),
+      duration: 700
+    };
 
-    activeCard = null;
-    hovered = false;
-
-    stage.classList.remove("is-hovering");
+    if (reducedMotion.matches) {
+      pos = anim.to;
+      anim = null;
+      render();
+      return;
+    }
 
     start();
   };
@@ -343,18 +394,9 @@
     image.src = img.currentSrc || img.src;
     image.alt = img.alt || caption.textContent.trim();
 
-    if (title) {
-      title.textContent = caption.textContent.trim();
-    }
-
-    if (category) {
-      category.textContent = card.dataset.category || "CAMPUS FACILITY";
-    }
-
-    if (description) {
-      description.textContent = card.dataset.description || "";
-    }
-
+    if (title) title.textContent = caption.textContent.trim();
+    if (category) category.textContent = card.dataset.category || "CAMPUS FACILITY";
+    if (description) description.textContent = card.dataset.description || "";
     if (count) {
       count.textContent =
         `${String(modalIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
@@ -370,18 +412,15 @@
 
     lightbox.classList.add("active");
     lightbox.setAttribute("aria-hidden", "false");
-
     document.body.style.overflow = "hidden";
 
     pause();
-    deactivate();
 
     closeBtn?.focus();
   };
 
   const modalMove = direction => {
     modalIndex = (modalIndex + direction + cards.length) % cards.length;
-
     updateModal(cards[modalIndex]);
   };
 
@@ -390,7 +429,6 @@
 
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
-
     document.body.style.overflow = previousOverflow;
 
     start();
@@ -398,12 +436,6 @@
 
   prevBtn?.addEventListener("click", () => move(-1));
   nextBtn?.addEventListener("click", () => move(1));
-
-  cards.forEach(card => {
-    card.addEventListener("mouseenter", () => activate(card));
-  });
-
-  stage.addEventListener("mouseleave", deactivate);
 
   stage.addEventListener("touchstart", () => {
     clearTimeout(resumeTimer);
@@ -421,18 +453,13 @@
   stage.addEventListener("click", event => {
     const card = event.target.closest(".facility-card");
 
-    if (
-      card &&
-      stage.contains(card) &&
-      !card.classList.contains("is-hidden")
-    ) {
+    if (card && stage.contains(card) && !card.classList.contains("is-hidden")) {
       open(card);
     }
   });
 
   modalPrev?.addEventListener("click", () => modalMove(-1));
   modalNext?.addEventListener("click", () => modalMove(1));
-
   closeBtn?.addEventListener("click", close);
 
   lightbox?.addEventListener("click", event => {
@@ -448,7 +475,6 @@
   });
 
   document.addEventListener("visibilitychange", start);
-
   reducedMotion.addEventListener("change", start);
 
   mobileMQ.addEventListener("change", () => {
