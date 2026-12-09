@@ -2912,30 +2912,26 @@ body.story-modal-open{overflow:hidden}
     text-decoration: none;
     transition: color .2s ease;
 }
-
 .programme-icon {
-    flex: 0 0 18px;
-    color: #7818ff;
-    font-size: 22px;
-    line-height: 1.15;
-    transition: transform .2s ease;
+    flex: 0 0 5px;
+    width: 5px;
+    height: 5px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: #7818ff;
+    font-size: 0;
+    line-height: 0;
+    color: transparent;
+    overflow: hidden;
+    transition: transform .2s ease, background .2s ease;
 }
 
-.programme-item small {
-    display: block;
-    font-family: var(--font);
-    font-size: clamp(17px, 0.9vw, 23px);
-    font-weight: 500;
-    line-height: 1.4;
-    color: #3a3a3a;
-}
-
-.programme-item:hover {
-    color: #7818ff;
+.programme-item {
+    gap: 16px;
 }
 
 .programme-item:hover .programme-icon {
-    transform: translateX(4px);
+    transform: scale(1.35);
 }
 
 /* programs end */

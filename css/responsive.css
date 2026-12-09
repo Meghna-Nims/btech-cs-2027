@@ -2571,7 +2571,6 @@
     display: none;
   }
 
-  /* Stage = native horizontal swipe slider */
   .facilities-stage {
     display: flex;
     gap: 8px;
@@ -2580,12 +2579,12 @@
     isolation: auto;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0 calc(5vw + 4px);        /* 5% peek on both sides */
+    padding: 0 calc(5vw + 4px);       
     scroll-snap-type: x mandatory;
     scroll-padding: 0 calc(5vw + 4px);
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;         /* finger swipe allowed */
+    touch-action: pan-x pan-y;        
     scrollbar-width: none;
   }
 
@@ -2593,7 +2592,6 @@
     display: none;
   }
 
-  /* Every card: flat, one at a time, 90% width */
   .facilities-stage .facility-card,
   .facilities-stage .facility-card:hover,
   .facilities-stage .facility-card.is-active,
@@ -2627,14 +2625,12 @@
     padding: 35px 15px 18px;
   }
 
-  /* "Click to know more" always visible on mobile */
   .facility-card figcaption::after {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
 
-  /* Popup: image on top, text below */
   .facility-popup {
     grid-template-columns: 1fr;
     max-height: 90vh;
@@ -2663,99 +2659,88 @@
   }
 
   /* videos */
-  .stories-heading h3{font-size:30px;line-height:1.25}
-.stories-heading p{font-size:13px}
-.stories-showcase{height:230px;margin:28px auto 18px}
-.story-orbit-card,.story-orbit-card[data-position="center"]{width:88vw;border-radius:13px}
-.story-orbit-card[data-position="left"],.story-orbit-card[data-position="right"]{width:88vw;height:82%}
-.story-play-icon{width:40px;height:40px}
-.story-marquee-card{flex-basis:155px;height:88px}
-.story-modal{padding:16px}
-.story-modal-close{top:-42px}
-.stories-nav{padding:0 7px}.stories-nav-btn{width:32px;height:32px;font-size:13px}
-  .stories-section {
-    padding: 24px 0 28px;
-    border-bottom-width: 12px;
+.stories-section {
+    padding: 28px 0 32px;
   }
 
   .stories-heading {
-    padding: 0 14px;
+    margin-bottom: 20px;
   }
 
   .stories-heading h3 {
-    font-size: clamp(27px, 7.5vw, 34px);
-    line-height: 1.2;
-    letter-spacing: .4px;
+    font-size: 32px;
+    letter-spacing: 0;
   }
 
   .stories-heading p {
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 14px;
   }
 
   .stories-showcase {
-    height: 245px;
-    margin: 25px auto 18px;
+    width: calc(100% - 24px);
+    height: 56.25vw;
+    margin: 28px auto 18px;
+    overflow: hidden;
   }
 
   .stories-orbit {
     overflow: hidden;
   }
 
-  .story-orbit-card,
-  .story-orbit-card[data-position="center"] {
-    width: 88vw;
-    height: 100%;
-    border-radius: 12px;
+  .stories-orbit .story-orbit-card,
+  .stories-orbit .story-orbit-card[data-position="center"],
+  .stories-orbit .story-orbit-card[data-position="left"],
+  .stories-orbit .story-orbit-card[data-position="right"],
+  .stories-orbit .story-orbit-card.is-playing {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 14px;
   }
 
-  .story-orbit-card[data-position="left"],
-  .story-orbit-card[data-position="right"] {
-    width: 88vw;
-    height: 82%;
+  .stories-orbit .story-orbit-card[data-position="center"],
+  .stories-orbit .story-orbit-card.is-playing {
+    box-shadow: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .stories-orbit .story-orbit-card[data-position="left"],
+  .stories-orbit .story-orbit-card[data-position="right"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stories-nav {
+    padding: 0 10px;
+  }
+
+  .stories-nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
   }
 
   .story-play-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .story-play-icon::after {
-    border-top-width: 6px;
-    border-bottom-width: 6px;
-    border-left-width: 9px;
-  }
-
-  .stories-marquee-track {
-    gap: 7px;
-    animation-duration: 28s;
+    width: 54px;
+    height: 54px;
   }
 
   .story-marquee-card {
-    flex-basis: 150px;
-    height: 85px;
-    border-radius: 9px;
-  }
-
-  .story-marquee-card .story-play-icon {
-    width: 28px;
-    height: 28px;
+    flex: 0 0 150px;
+    height: 84px;
   }
 
   .story-modal {
     padding: 12px;
   }
 
-  .story-modal-dialog,
-  .story-modal-player {
-    border-radius: 8px;
+  .story-modal-dialog {
+    width: 100%;
   }
 
   .story-modal-close {
-    top: -40px;
-    width: 32px;
-    height: 32px;
-    font-size: 25px;
+    top: -46px;
+    right: 0;
   }
 
   /* faculty */
@@ -2901,7 +2886,7 @@
 
   /* achivement */
   .student-build-section {
-    padding: 25px 0 25px;
+    padding: 15px 0 0;
   }
 
   .student-build-section .container {
@@ -2977,7 +2962,7 @@
   }
 
   /* founders */
-  .founder-cards-section{padding:35px 0}
+  .founder-cards-section{padding:0}
   .founder-cards-section .row{row-gap:16px!important}
   .founder-card{height:460px;max-width:420px;border-radius:12px}
   .founder-card-content{width:65%;padding:17px 0 12px 14px}
@@ -3022,8 +3007,7 @@
   .programmes-heading img{width:125px;height:110px;right:-8px; top: 13px;}
   .programme-group{padding:15px 13px 6px;margin-bottom:12px}
   .programme-group h3{font-size:26px;margin-bottom:14px}
-  .programme-item{gap:9px;padding:8px 0 13px}
-  .programme-icon{flex-basis:16px;font-size:19px}
+  .programme-item{gap:12px;padding:8px 0 13px}
   .programme-item strong{font-size:17px;margin-bottom:4px}
   .programme-item small{font-size:13px;line-height:1.4}
   /* leaders */
