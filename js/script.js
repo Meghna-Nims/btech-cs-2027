@@ -533,15 +533,19 @@
   const inlineFrame=()=>orbit.querySelector(".is-playing iframe");
 
   function setThumbnail(img,id){
-  img.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-}
+    const qualities=["maxresdefault","sddefault","hqdefault"];
+    let quality=0;
+    img.onerror=()=>{
+      quality++;
+      if(quality<qualities.length)img.src=`https://img.youtube.com/vi/${id}/${qualities[quality]}.jpg`;
+    };
+    img.src=`https://img.youtube.com/vi/${id}/${qualities[quality]}.jpg`;
+  }
 
   function createPlayer(story,opts={}){
     const iframe=document.createElement("iframe");
     iframe.src=embed(story.id,opts.inline,opts.muted);
     iframe.title=story.title;
-    iframe.loading="lazy";
-iframe.referrerPolicy="strict-origin-when-cross-origin";
     iframe.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
     iframe.allowFullscreen=true;
     if(opts.inline)iframe.addEventListener("load",()=>syncAudio(iframe));
