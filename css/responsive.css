@@ -3092,7 +3092,7 @@
 
   /* footer */
   .nims-footer-main {
-        min-height: 190px;
+        min-height: auto;
         padding: 28px 15px 30px;
     }
 

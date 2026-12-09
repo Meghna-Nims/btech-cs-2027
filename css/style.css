@@ -4392,3 +4392,37 @@ button {
 
 
 
+
+
+.faculty-prev,
+.faculty-next,
+.success-prev,
+.success-next,
+.classroom-arrow,
+.leaders-arrow,
+.placement-path-controls button,
+.stories-nav-btn,
+.facilities-nav-btn,
+.facility-modal-nav,
+.facility-lightbox-close,
+.story-modal-close,
+.faculty-modal-close,
+.leader-modal-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+
+
+button.faculty-know-more,
+.faculty-know-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.sticky-apply-btn,
+.sticky-call,
+.admission-expert {
+  min-height: 44px;
+}
