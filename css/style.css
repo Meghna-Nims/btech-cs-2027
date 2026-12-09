@@ -179,7 +179,7 @@ display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,
   position: absolute;
   inset: 0;
   z-index: -3;
-  background-image: url("../images/hero-btech-cs.avif");
+  background-image: url("https://nimsuniversity.org/lp-2027/btech-marik/img/hero-btech-cs.avif");
   background-position: center;
   background-size: cover;
 }
@@ -1742,7 +1742,7 @@ body.story-modal-open{overflow:hidden}
   isolation: isolate;
   overflow: hidden;
   padding: 60px 0 100px;
-  background: url("/images/faculty-bg.webp") center/cover no-repeat;
+  background: url("https://nimsuniversity.org/lp-2027/btech-marik/img/faculty-bg.webp") center/cover no-repeat;
   font-family: var(--font);
   color: #292929;
 }
@@ -2753,7 +2753,7 @@ body.story-modal-open{overflow:hidden}
     width: 140px;
     height: 90px;
     margin-left: 8px;
-    background: url("/images/degree-cap.webp") center / contain no-repeat;
+    background: url("https://nimsuniversity.org/lp-2027/btech-marik/img/degree-cap.webp") center / contain no-repeat;
     vertical-align: middle;
 }
 .dual-degree-subtitle{margin:8px 0 40px;font-size:16px; font-weight:600;line-height:1.6;}
@@ -2784,7 +2784,7 @@ body.story-modal-open{overflow:hidden}
     left: -50px;
     width: 36%;
     height: 98px;
-    background: url("/images/airplane.webp") center / contain no-repeat;
+    background: url("https://nimsuniversity.org/lp-2027/btech-marik/img/airplane.webp") center / contain no-repeat;
     pointer-events: none;
 }
 
@@ -3580,7 +3580,7 @@ body.leader-modal-open{overflow:hidden}
 .campus-showcase-bg {
     position: absolute;
     inset: 0;
-    background: url("/images/campus-night.webp") center center / cover no-repeat;
+    background: url("https://nimsuniversity.org/lp-2027/btech-marik/img/campus-night.webp") center center / cover no-repeat;
     transform: scale(1.01);
 }
 
