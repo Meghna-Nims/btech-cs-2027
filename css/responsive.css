@@ -447,10 +447,17 @@
   .placement-path-photo{flex-basis:40%}
 
   /* scholarship */
-  .scholarship-title{font-size:60px}
-  .scholarship-note{margin-bottom:28px}
-  .scholarship-benefit{gap:14px}
-  .scholarship-main-image{max-width:650px}
+  .scholarship-title {
+    margin-bottom: 28px;
+  }
+
+  .next-entrance-logo {
+    max-width: 170px;
+  }
+
+  .scholarship-offer {
+    gap: 20px;
+  }
 
   /* admission open */
     /* .admission-open-visual{height:620px}
@@ -1162,14 +1169,35 @@
 .classroom-image img{min-height:230px}
 
   /* scholarship */
-  .scholarship-section{padding-top:40px}
-  .scholarship-content{text-align:center;}
-  .scholarship-title{font-size:54px}
-  .scholarship-worth{font-size:58px}
-  .scholarship-benefits{max-width:75%; align-content: center;margin: 0 auto;}
-  .next-entrance-logo{max-width:180px}
-  .scholarship-image-column{margin-top:20px}
-  .scholarship-main-image{max-width:600px}
+  .scholarship-section {
+    padding-top: 36px;
+  }
+
+  .scholarship-content {
+    text-align: center;
+  }
+
+  .scholarship-title {
+    font-size: clamp(40px, 9vw, 64px);
+    margin-bottom: 24px;
+  }
+
+  .scholarship-offer {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .next-entrance-logo {
+    max-width: 180px;
+  }
+
+  .scholarship-offer-text p {
+    font-size: clamp(28px, 5vw, 38px);
+  }
+
+  .scholarship-main-image {
+    max-width: 640px;
+  }
 
   /* admission open */
   /* .admission-open-visual{height:540px}
@@ -1963,17 +1991,29 @@
 .classroom-image img{height:230px;min-height:0}
 
   /* scholarship */
-  .scholarship-section{padding-top:32px}
-  .scholarship-title{font-size:clamp(44px,9vw,56px)}
-  .scholarship-note{margin:12px 0 25px;font-size:13px}
-  .scholarship-worth{font-size:clamp(40px,8vw,52px)}
-  .scholarship-benefits{margin-top:8px}
-  .next-entrance-logo{max-width:150px}
-  .scholarship-benefit{gap:12px;padding:10px 0}
-  .scholarship-benefit-icon{width:48px;height:48px}
-  .scholarship-benefit h4{font-size:18px}
-  .scholarship-benefit p{font-size:12px}
-  .scholarship-image-column{margin-top:15px}
+   .scholarship-section {
+    padding-top: 30px;
+  }
+
+  .scholarship-title {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .next-entrance-logo {
+    max-width: 150px;
+  }
+
+  .scholarship-offer {
+    gap: 16px;
+  }
+
+  .scholarship-offer-text p {
+    font-size: clamp(24px, 5.5vw, 32px);
+  }
+
+  .scholarship-main-image {
+    max-width: 520px;
+  }
 
   /* admission open */
   /* .admission-open-visual{height:440px}
@@ -3056,17 +3096,31 @@
 .classroom-image img{height:190px}
 
   /* scholarship */
-  .scholarship-section{padding-top:25px}
-  .scholarship-title{font-size:clamp(38px,10vw,48px)}
-  .scholarship-note{font-size:11px;margin:10px 0 22px}
-  .scholarship-worth{font-size:clamp(35px,9vw,44px)}
-  .scholarship-benefits{margin-top:5px; max-width:100%}
-  .next-entrance-logo{max-width:115px}
-  .scholarship-benefit{gap:8px;padding:9px 0}
-  .scholarship-benefit-icon{width:38px;height:38px}
-  .scholarship-benefit h4{font-size:14px;margin-bottom:4px}
-  .scholarship-benefit p{font-size:11px}
-  .scholarship-main-image{width:110%;max-width:none;margin:0 -5%}
+  .scholarship-section {
+    padding-top: 24px;
+  }
+
+  .scholarship-title {
+    font-size: 36px;
+    margin-bottom: 18px;
+  }
+
+  .next-entrance-logo {
+    max-width: 115px;
+  }
+
+  .scholarship-offer {
+    gap: 12px;
+  }
+
+  .scholarship-offer-text p {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .scholarship-main-image {
+    max-width: 100%;
+  }
 
   /* admission open */
   /* .admission-open-visual{height:360px}
